@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Modal from '../common/modal';
 
 export default function Emergency() {
@@ -38,8 +38,8 @@ export default function Emergency() {
         <div className="container">
           <span className="eyebrow emergency-eyebrow">● 24/7 emergency response</span>
           <h1>Need urgent care?</h1>
-          <p>If someone is in immediate danger, call <strong>112</strong> now. You can also send MediSphere an ambulance request below.</p>
-          <span className="btn emergency-call">Emergency number: 112</span>
+          <p>If someone is in immediate danger, call <strong>112</strong> now. The form below is only a demo and does not contact emergency services.</p>
+          <a className="btn emergency-call" href="tel:112">Call 112 now</a>
         </div>
       </section>
 
@@ -47,7 +47,7 @@ export default function Emergency() {
         <div className="container emergency-layout">
           <section className="emergency-form-card">
             <h2>Request an ambulance</h2>
-            <p className="text-dim">Share the essentials and our emergency desk will coordinate the next steps.</p>
+            <p className="text-dim">Try the form with sample details. No request will be sent.</p>
             <form onSubmit={submit} noValidate>
               <div className="form-grid">
                 <div className="form-group"><label htmlFor="patientName">Patient name *</label><input {...fieldProps('patientName')} id="patientName" name="patientName" className="form-control" placeholder="Full name" autoComplete="name" />{errors.patientName && <small className="field-error" id="patientName-error">{errors.patientName}</small>}</div>
@@ -61,7 +61,7 @@ export default function Emergency() {
         </div>
       </main>
 
-      {request && <Modal title="Emergency request received" tone="success" onClose={() => setRequest(null)} actions={<button className="btn btn-primary" onClick={() => setRequest(null)}>Close</button>}><div className="modal-success-icon" aria-hidden="true">✓</div><p>Your reference number is <strong>{request.id}</strong>. In a real deployment, this request would be sent directly to the emergency desk.</p><p><strong>Pickup:</strong> {request.location}</p></Modal>}
+      {request && <Modal title="Request preview" tone="success" onClose={() => setRequest(null)} actions={<button className="btn btn-primary" onClick={() => setRequest(null)}>Close</button>}><div className="modal-success-icon" aria-hidden="true">✓</div><p>This demo did not send your request. If you need urgent help, call <strong>112</strong>.</p><p><strong>Pickup entered:</strong> {request.location}</p></Modal>}
     </>
   );
 }

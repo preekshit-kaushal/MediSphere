@@ -1,12 +1,17 @@
-import React from 'react';
+import { Fragment, useState } from 'react';
 import PageHero from '../components/PageHero';
-import { AppLink } from '../components/Navigation';
 import { contactInfo } from '../data/siteData';
 import { Field } from '../components/FormFields';
 
 function DemoForm() {
+  const [sent, setSent] = useState(false);
+
   return (
-    <form onSubmit={e => { e.preventDefault(); alert('Thank you. Your message has been sent.'); }}>
+    <form onSubmit={event => {
+      event.preventDefault();
+      setSent(true);
+      event.currentTarget.reset();
+    }}>
       <div className="form-grid">
         <Field label="Name" placeholder="Your full name" />
         <Field label="Email" type="email" placeholder="you@example.com" />
@@ -19,7 +24,8 @@ function DemoForm() {
         <label>Message</label>
         <textarea className="form-control" required placeholder="Share a few details..." />
       </div>
-      <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Send Message</button>
+      <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Send message</button>
+      {sent && <p role="status">Thanks for trying the form. Messages aren't sent from this demo.</p>}
     </form>
   );
 }
@@ -37,7 +43,7 @@ export default function Contact() {
                   <div className="ico">+</div>
                   <div>
                     <h4>{title}</h4>
-                    <p>{text.split('|').map((line, i) => <React.Fragment key={line}>{i > 0 && <br />}{line}</React.Fragment>)}</p>
+                    <p>{text.split('|').map((line, i) => <Fragment key={line}>{i > 0 && <br />}{line}</Fragment>)}</p>
                   </div>
                 </div>
               ))}
@@ -45,7 +51,7 @@ export default function Contact() {
             <div className="glass reveal" style={{ padding: 36 }}>
               <h3 style={{ fontSize: '1.4rem', marginBottom: 8 }}>Send us a message</h3>
               <p className="text-dim" style={{ fontSize: 14, marginBottom: 24 }}>
-                We typically respond within an hour during working hours.
+                This demo lets you try the form, but it doesn't send messages.
               </p>
               <DemoForm />
             </div>
